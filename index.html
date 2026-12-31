@@ -4,21 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oyama_Toshi - Live & Links</title>
+
+  <!-- Meta tags para prévia bonita no Discord / WhatsApp -->
+  <meta property="og:title" content="Oyama_Toshi - Live & Links" />
+  <meta property="og:description" content="Assista à live na Twitch e acesse Discord, LivePix, Loja, Instagram e TikTok." />
+  <meta name="theme-color" content="#d4a017" />
+
   <style>
+    :root {
+      --bg-dark: #140f0c;       /* Marrom bem escuro */
+      --bg-panel: #1f1712;      /* Marrom médio */
+      --border: #3d2c20;        /* Marrom claro / borda */
+      --gold: #e5b842;          /* Dourado Pidgeot */
+      --gold-hover: #f5cc5d;
+      --red: #c93b2b;           /* Vermelho Pidgeot */
+      --red-hover: #e04836;
+      --text: #f5eee6;
+      --muted: #b5a393;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0e0e10;
-      color: #efeff1;
+      background: var(--bg-dark);
+      color: var(--text);
       height: 100vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
+
     header {
-      background: #18181b;
-      border-bottom: 1px solid #2f2f35;
-      padding: 12px 24px;
+      background: var(--bg-panel);
+      border-bottom: 2px solid var(--gold);
+      padding: 10px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -26,29 +45,98 @@
       gap: 12px;
       flex-shrink: 0;
     }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     header h1 {
-      font-size: 1.2rem;
-      color: #bf94ff;
+      font-size: 1.25rem;
+      color: var(--gold);
       letter-spacing: 0.5px;
     }
+
+    /* Badge de Status */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #2b211a;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6b635e;
+    }
+    .status-badge.live {
+      color: #ffd5cf;
+      border-color: var(--red);
+      background: rgba(201, 59, 43, 0.2);
+    }
+    .status-badge.live .status-dot {
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
     nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
-    nav a {
+
+    nav a, nav button {
       text-decoration: none;
-      color: #efeff1;
-      background: #2f2f35;
-      padding: 7px 14px;
+      color: var(--text);
+      background: #2e221a;
+      border: 1px solid var(--border);
+      padding: 6px 13px;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: background 0.2s;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    nav a:hover { background: #9146ff; }
-    nav a.twitch { background: #9146ff; }
-    nav a.twitch:hover { background: #772ce8; }
+    nav a:hover, nav button:hover {
+      background: var(--gold);
+      color: #140f0c;
+      border-color: var(--gold);
+    }
+    nav a.twitch {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    nav a.twitch:hover {
+      background: var(--red-hover);
+      border-color: var(--red-hover);
+    }
+    nav button.util-btn {
+      background: transparent;
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    nav button.util-btn:hover {
+      background: var(--gold);
+      color: #140f0c;
+    }
+
     main {
       flex: 1;
       display: flex;
@@ -62,25 +150,96 @@
     .chat-wrapper {
       width: 340px;
       flex-shrink: 0;
-      border-left: 1px solid #2f2f35;
-      background: #18181b;
+      border-left: 1px solid var(--border);
+      background: var(--bg-panel);
+      transition: width 0.2s ease;
+    }
+    .chat-wrapper.hidden {
+      display: none;
     }
     iframe {
       width: 100%;
       height: 100%;
       border: none;
     }
+
+    /* Modal de Comandos */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--bg-panel);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-header h2 {
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: var(--text); }
+    .cmd-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cmd-list li {
+      background: #140f0c;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .cmd-list code {
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
     @media (max-width: 768px) {
       body { height: auto; overflow: auto; }
       main { flex-direction: column; }
       .player-wrapper { aspect-ratio: 16 / 9; width: 100%; }
-      .chat-wrapper { width: 100%; height: 480px; border-left: none; border-top: 1px solid #2f2f35; }
+      .chat-wrapper { width: 100%; height: 480px; border-left: none; border-top: 1px solid var(--border); }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Oyama_Toshi</h1>
+    <div class="brand">
+      <h1>Oyama_Toshi</h1>
+      <div id="liveStatus" class="status-badge">
+        <span class="status-dot"></span>
+        <span id="liveText">Verificando...</span>
+      </div>
+    </div>
+
     <nav>
       <a class="twitch" href="https://www.twitch.tv/Oyama_Toshi" target="_blank">Twitch</a>
       <a href="/instagram" target="_blank">Instagram</a>
@@ -88,6 +247,8 @@
       <a href="/discord" target="_blank">Discord</a>
       <a href="/pix" target="_blank">LivePix</a>
       <a href="/loja" target="_blank">Loja</a>
+      <button id="toggleChat" class="util-btn" type="button">Ocultar Chat</button>
+      <button id="openCmds" class="util-btn" type="button">Comandos</button>
     </nav>
   </header>
 
@@ -98,11 +259,68 @@
         allowfullscreen>
       </iframe>
     </div>
-    <div class="chat-wrapper">
+    <div id="chatBox" class="chat-wrapper">
       <iframe
         src="https://www.twitch.tv/embed/Oyama_Toshi/chat?darkpopout&parent=oyamatoshi.vercel.app">
       </iframe>
     </div>
   </main>
+
+  <!-- Modal com os comandos do chat -->
+  <div id="cmdModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Comandos da Live</h2>
+        <button id="closeCmds" class="modal-close" type="button">&times;</button>
+      </div>
+      <ul class="cmd-list">
+        <li><code>!discord</code> Entra no nosso servidor do Discord.</li>
+        <li><code>!pix</code> Link do LivePix para apoiar a live.</li>
+        <li><code>!loja</code> Abre a lojinha do canal no StreamElements.</li>
+        <li><code>!sr</code> Pede uma música para tocar no Spotify.</li>
+        <li><code>!roleta</code> Gira a roleta (disponível para inscritos).</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // 1. Botão de Ocultar / Mostrar Chat
+    const toggleChatBtn = document.getElementById('toggleChat');
+    const chatBox = document.getElementById('chatBox');
+    toggleChatBtn.addEventListener('click', () => {
+      const hidden = chatBox.classList.toggle('hidden');
+      toggleChatBtn.textContent = hidden ? 'Mostrar Chat' : 'Ocultar Chat';
+    });
+
+    // 2. Modal de Comandos
+    const cmdModal = document.getElementById('cmdModal');
+    document.getElementById('openCmds').addEventListener('click', () => cmdModal.classList.add('open'));
+    document.getElementById('closeCmds').addEventListener('click', () => cmdModal.classList.remove('open'));
+    cmdModal.addEventListener('click', (e) => {
+      if (e.target === cmdModal) cmdModal.classList.remove('open');
+    });
+
+    // 3. Status Ao Vivo / Offline (via DecAPI)
+    async function checkLiveStatus() {
+      const badge = document.getElementById('liveStatus');
+      const text = document.getElementById('liveText');
+      try {
+        const res = await fetch('https://decapi.me/twitch/uptime/Oyama_Toshi');
+        const data = (await res.text()).toLowerCase();
+        if (data.includes('offline') || data.includes('error')) {
+          badge.classList.remove('live');
+          text.textContent = 'Offline';
+        } else {
+          badge.classList.add('live');
+          text.textContent = 'Ao vivo';
+        }
+      } catch {
+        badge.classList.remove('live');
+        text.textContent = 'Offline';
+      }
+    }
+    checkLiveStatus();
+    setInterval(checkLiveStatus, 60000); // Atualiza a cada 1 minuto
+  </script>
 </body>
 </html>
