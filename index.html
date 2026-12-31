@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oyama_Toshi - Live & Links</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0e0e10;
+      color: #efeff1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #18181b;
+      border-bottom: 1px solid #2f2f35;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    header h1 {
+      font-size: 1.25rem;
+      color: #bf94ff;
+      letter-spacing: 0.5px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    nav a {
+      text-decoration: none;
+      color: #efeff1;
+      background: #2f2f35;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    nav a:hover { background: #9146ff; }
+    nav a.twitch { background: #9146ff; }
+    nav a.twitch:hover { background: #772ce8; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 16px;
+    }
+    .player-wrapper {
+      width: 100%;
+      max-width: 1024px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #2f2f35;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Oyama_Toshi</h1>
+    <nav>
+      <a class="twitch" href="https://www.twitch.tv/Oyama_Toshi" target="_blank">Twitch</a>
+      <a href="/discord" target="_blank">Discord</a>
+      <a href="/pix" target="_blank">LivePix</a>
+      <a href="/loja" target="_blank">Loja</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="player-wrapper">
+      <iframe
+        src="https://player.twitch.tv/?channel=Oyama_Toshi&parent=oyamatoshi.vercel.app"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </main>
+</body>
+</html>
