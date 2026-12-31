@@ -138,6 +138,32 @@
       color: #140f0c;
     }
 
+    /* Cabeçalho compacto (só marca + status + Restaurar) */
+    header.compact {
+      padding: 6px 14px;
+      gap: 8px;
+    }
+    header.compact h1 {
+      font-size: 1.05rem;
+    }
+    header.compact .full-controls {
+      display: none;
+    }
+    .restore-btn {
+      display: none;
+    }
+    header.compact .restore-btn {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .full-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     main {
       flex: 1;
       display: flex;
@@ -232,7 +258,7 @@
   </style>
 </head>
 <body>
-  <header>
+  <header id="siteHeader">
     <div class="brand">
       <h1>Oyama_Toshi</h1>
       <div id="liveStatus" class="status-badge">
@@ -242,14 +268,18 @@
     </div>
 
     <nav>
-      <a class="twitch" href="https://www.twitch.tv/Oyama_Toshi" target="_blank">Twitch</a>
-      <a href="/instagram" target="_blank">Instagram</a>
-      <a href="/tiktok" target="_blank">TikTok</a>
-      <a href="/discord" target="_blank">Discord</a>
-      <a href="/pix" target="_blank">LivePix</a>
-      <a href="/loja" target="_blank">Loja</a>
-      <button id="toggleChat" class="util-btn" type="button">Ocultar Chat</button>
-      <button id="openCmds" class="util-btn" type="button">Comandos</button>
+      <div class="full-controls">
+        <a class="twitch" href="https://www.twitch.tv/Oyama_Toshi" target="_blank">Twitch</a>
+        <a href="/instagram" target="_blank">Instagram</a>
+        <a href="/tiktok" target="_blank">TikTok</a>
+        <a href="/discord" target="_blank">Discord</a>
+        <a href="/pix" target="_blank">LivePix</a>
+        <a href="/loja" target="_blank">Loja</a>
+        <button id="toggleChat" class="util-btn" type="button">Ocultar Chat</button>
+        <button id="openCmds" class="util-btn" type="button">Comandos</button>
+        <button id="compactHeader" class="util-btn" type="button">Compactar</button>
+      </div>
+      <button id="restoreHeader" class="util-btn restore-btn" type="button">Restaurar</button>
     </nav>
   </header>
 
@@ -283,7 +313,16 @@
   </div>
 
   <script>
-    // 1. Botão de Ocultar / Mostrar Chat
+    // 1. Cabeçalho Compacto / Restaurar
+    const siteHeader = document.getElementById('siteHeader');
+    document.getElementById('compactHeader').addEventListener('click', () => {
+      siteHeader.classList.add('compact');
+    });
+    document.getElementById('restoreHeader').addEventListener('click', () => {
+      siteHeader.classList.remove('compact');
+    });
+
+    // 2. Botão de Ocultar / Mostrar Chat
     const toggleChatBtn = document.getElementById('toggleChat');
     const chatBox = document.getElementById('chatBox');
     toggleChatBtn.addEventListener('click', () => {
@@ -291,7 +330,7 @@
       toggleChatBtn.textContent = hidden ? 'Mostrar Chat' : 'Ocultar Chat';
     });
 
-    // 2. Modal de Comandos
+    // 3. Modal de Comandos
     const cmdModal = document.getElementById('cmdModal');
     document.getElementById('openCmds').addEventListener('click', () => cmdModal.classList.add('open'));
     document.getElementById('closeCmds').addEventListener('click', () => cmdModal.classList.remove('open'));
@@ -299,7 +338,7 @@
       if (e.target === cmdModal) cmdModal.classList.remove('open');
     });
 
-    // 3. Status Ao Vivo / Offline (via DecAPI)
+    // 4. Status Ao Vivo / Offline (via DecAPI)
     async function checkLiveStatus() {
       const badge = document.getElementById('liveStatus');
       const text = document.getElementById('liveText');
