@@ -1,11 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/",
-      "destination": "https://www.twitch.tv/Oyama_Toshi",
-      "permanent": true
-    },
-    {
       "source": "/discord",
       "destination": "https://discord.gg/g5g9nDVmfa",
       "permanent": true
