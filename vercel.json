@@ -24,6 +24,11 @@
       "source": "/tiktok",
       "destination": "https://www.tiktok.com/@Oyama_Toshi",
       "permanent": true
+    },
+    {
+      "source": "/bigo",
+      "destination": "https://www.bigo.tv/pt/toshiyuki",
+      "permanent": true
     }
   ]
 }
