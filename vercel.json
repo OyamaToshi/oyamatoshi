@@ -14,6 +14,16 @@
       "source": "/loja",
       "destination": "https://streamelements.com/oyama_toshi/store",
       "permanent": true
+    },
+    {
+      "source": "/instagram",
+      "destination": "https://www.instagram.com/Oyama_Toshi/",
+      "permanent": true
+    },
+    {
+      "source": "/tiktok",
+      "destination": "https://www.tiktok.com/@Oyama_Toshi",
+      "permanent": true
     }
   ]
 }
