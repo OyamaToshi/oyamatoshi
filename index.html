@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oyama_Toshi - Live & Links</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1712' stroke='%23e5b842' stroke-width='4'/%3E%3Cpath d='M32 10 L40 24 L32 20 L24 24 Z' fill='%23c93b2b'/%3E%3Ctext x='32' y='46' font-family='system-ui, sans-serif' font-size='30' font-weight='800' fill='%23e5b842' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E" />
-
   <meta property="og:title" content="Oyama_Toshi - Live & Links" />
   <meta property="og:description" content="Assista à live na Twitch e acesse Discord, LivePix, Loja, Instagram e TikTok." />
   <meta property="og:image" content="https://oyamatoshi.vercel.app/offline.jpg" />
@@ -37,33 +36,25 @@
     header {
       background: var(--bg-panel);
       border-bottom: 2px solid var(--gold);
-      padding: 8px 18px;
+      padding: 8px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-shrink: 0;
+      min-height: 56px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex-wrap: wrap;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .brand-logo img {
-      height: 38px;
-      width: auto;
-      display: block;
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-logo { display: inline-flex; align-items: center; text-decoration: none; }
+    .brand-logo img { height: 36px; width: auto; display: block; }
+    .brand-fallback {
+      display: none;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
     }
 
     .status-badge {
@@ -78,82 +69,34 @@
       color: var(--muted);
       border: 1px solid var(--border);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
       white-space: nowrap;
     }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #6b635e;
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b635e; }
     .status-badge.live {
       color: #ffd5cf;
       border-color: var(--red);
       background: rgba(201, 59, 43, 0.22);
     }
-    .status-badge.live .status-dot {
-      background: var(--red);
-      box-shadow: 0 0 8px var(--red);
-      animation: pulse 1.5s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
+    .status-badge.live .status-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
 
-    .game-label {
-      display: none;
-      font-size: 0.82rem;
-      color: var(--gold);
-      background: #140f0c;
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: 6px;
-      max-width: 240px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .game-label.visible { display: inline-block; }
-
-    .viewer-count {
+    .game-label, .viewer-count {
       display: none;
       align-items: center;
       gap: 5px;
       font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
       background: #140f0c;
       border: 1px solid var(--border);
       padding: 3px 9px;
       border-radius: 6px;
       white-space: nowrap;
     }
+    .game-label { color: var(--gold); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+    .viewer-count { color: var(--text); font-weight: 700; }
+    .game-label.visible { display: inline-block; }
     .viewer-count.visible { display: inline-flex; }
-    .viewer-count svg {
-      width: 14px;
-      height: 14px;
-      color: var(--gold);
-      flex-shrink: 0;
-    }
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      max-width: 100%;
-      overflow-x: auto;
-      scrollbar-width: thin;
-    }
-
-    .full-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .full-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     nav a, nav button {
       text-decoration: none;
@@ -165,49 +108,15 @@
       font-weight: 600;
       font-size: 0.82rem;
       cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       white-space: nowrap;
     }
-    nav svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-    nav a:hover, nav button:hover {
-      background: var(--gold);
-      color: #140f0c;
-      border-color: var(--gold);
-    }
-    nav a.twitch {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-    nav a.twitch:hover {
-      background: var(--red-hover);
-      border-color: var(--red-hover);
-    }
-    nav button.util-btn {
-      background: transparent;
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    nav button.util-btn:hover {
-      background: var(--gold);
-      color: #140f0c;
-    }
-    nav button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
+    nav a:hover, nav button:hover { background: var(--gold); color: #140f0c; border-color: var(--gold); }
+    nav a.twitch { background: var(--red); border-color: var(--red); color: #fff; }
+    nav a.twitch:hover { background: var(--red-hover); border-color: var(--red-hover); }
+    nav button.util-btn { background: transparent; border-color: var(--gold); color: var(--gold); }
+    nav button.util-btn:hover { background: var(--gold); color: #140f0c; }
 
-    header.compact {
-      padding: 6px 14px;
-      gap: 8px;
-    }
+    header.compact { padding: 6px 14px; }
     header.compact .brand-logo img { height: 28px; }
     header.compact .game-label,
     header.compact .viewer-count,
@@ -215,40 +124,13 @@
     .restore-btn { display: none; }
     header.compact .restore-btn { display: inline-flex; }
 
-    main {
-      flex: 1;
-      display: flex;
-      min-height: 0;
-    }
+    main { flex: 1; display: flex; min-height: 0; }
+    .player-wrapper { flex: 1; background: #0e0b09; min-width: 0; position: relative; }
+    .player-wrapper iframe { width: 100%; height: 100%; border: none; display: block; }
 
-    .player-wrapper {
-      flex: 1;
-      background: #000;
-      min-width: 0;
-      position: relative;
-    }
-
-    .player-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    .offline-screen {
-      display: none;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      background: #0e0b09;
-    }
+    .offline-screen { display: none; width: 100%; height: 100%; position: relative; }
     .offline-screen.active { display: block; }
-    .offline-screen img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .offline-screen img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .offline-fallback {
       display: none;
       width: 100%;
@@ -256,117 +138,50 @@
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       color: var(--gold);
       text-align: center;
       padding: 24px;
     }
-    .offline-fallback p { color: var(--muted); }
-    .offline-actions {
-      position: absolute;
-      right: 16px;
-      bottom: 16px;
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .offline-actions { position: absolute; right: 16px; bottom: 16px; }
     .offline-actions button {
-      background: rgba(20, 15, 12, 0.88);
+      background: rgba(20, 15, 12, 0.9);
       color: var(--gold);
       border: 1px solid var(--gold);
       padding: 8px 12px;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.82rem;
       cursor: pointer;
     }
-    .offline-actions button:hover {
-      background: var(--gold);
-      color: #140f0c;
-    }
-
     .player-wrapper.is-offline iframe { display: none; }
 
-    .chat-wrapper {
-      width: 340px;
-      flex-shrink: 0;
-      border-left: 1px solid var(--border);
-      background: var(--bg-panel);
-    }
+    .chat-wrapper { width: 340px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--bg-panel); }
     .chat-wrapper.hidden { display: none; }
-    .chat-wrapper iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
+    .chat-wrapper iframe { width: 100%; height: 100%; border: none; }
 
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      align-items: center; justify-content: center; padding: 20px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--bg-panel);
-      border: 2px solid var(--gold);
-      border-radius: 10px;
-      width: 100%;
-      max-width: 440px;
-      padding: 20px;
+      background: var(--bg-panel); border: 2px solid var(--gold); border-radius: 10px;
+      width: 100%; max-width: 440px; padding: 20px;
     }
     .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px;
     }
-    .modal-header h2 { font-size: 1.1rem; color: var(--gold); }
-    .modal-close {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-    }
-    .cmd-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .cmd-list li {
-      background: #140f0c;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-    }
-    .cmd-list code {
-      color: var(--gold);
-      font-weight: 700;
-      margin-right: 6px;
-    }
+    .modal-header h2 { font-size: 1.05rem; color: var(--gold); }
+    .modal-close { background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
+    .cmd-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .cmd-list li { background: #140f0c; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; }
+    .cmd-list code { color: var(--gold); margin-right: 6px; }
 
     @media (max-width: 768px) {
-      body { height: 100dvh; overflow: hidden; }
       main { flex-direction: column; flex: 1; min-height: 0; }
       .player-wrapper { flex: 0 0 auto; aspect-ratio: 16 / 9; width: 100%; }
-      .chat-wrapper {
-        flex: 1;
-        min-height: 0;
-        width: 100%;
-        height: auto;
-        border-left: none;
-        border-top: 1px solid var(--border);
-      }
-      body.header-compact .chat-wrapper { flex: 1 1 auto; min-height: 0; }
+      .chat-wrapper { flex: 1; min-height: 0; width: 100%; border-left: none; border-top: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -374,4 +189,200 @@
   <header id="siteHeader">
     <div class="brand">
       <a class="brand-logo" href="/" aria-label="Oyama Toshi">
-        <img src="/logo.png" alt="Oyama Toshi" />
+        <img
+          src="/logo.png"
+          alt="Oyama Toshi"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='inline';"
+        />
+        <span id="brandFallback" class="brand-fallback">Oyama_Toshi</span>
+      </a>
+      <div id="liveStatus" class="status-badge">
+        <span class="status-dot"></span>
+        <span id="liveText">Offline</span>
+      </div>
+      <span id="gameLabel" class="game-label"></span>
+      <span id="viewerCount" class="viewer-count">👁 <span id="viewerNumber">0</span></span>
+    </div>
+
+    <nav>
+      <div class="full-controls">
+        <a class="twitch" href="https://www.twitch.tv/Oyama_Toshi" target="_blank" rel="noopener">Twitch</a>
+        <a href="/instagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="/tiktok" target="_blank" rel="noopener">TikTok</a>
+        <a href="/discord" target="_blank" rel="noopener">Discord</a>
+        <a href="/pix" target="_blank" rel="noopener">LivePix</a>
+        <a href="/loja" target="_blank" rel="noopener">Loja</a>
+        <button id="refreshStatus" class="util-btn" type="button">Atualizar</button>
+        <button id="toggleChat" class="util-btn" type="button">Ocultar Chat</button>
+        <button id="openCmds" class="util-btn" type="button">Comandos</button>
+        <button id="compactHeader" class="util-btn" type="button">Compactar</button>
+      </div>
+      <button id="restoreHeader" class="util-btn restore-btn" type="button">Restaurar</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="playerWrapper" class="player-wrapper is-offline">
+      <iframe
+        id="twitchPlayer"
+        src="https://player.twitch.tv/?channel=Oyama_Toshi&parent=oyamatoshi.vercel.app"
+        allowfullscreen>
+      </iframe>
+
+      <div id="offlineScreen" class="offline-screen active">
+        <img
+          src="/offline.jpg"
+          alt="Oyama Toshi Offline"
+          onerror="this.style.display='none'; document.getElementById('offlineFallback').style.display='flex';"
+        />
+        <div id="offlineFallback" class="offline-fallback" style="display:flex;">
+          <h2>Oyama_Toshi está Offline</h2>
+          <p style="color:#b5a393;">Nos vemos na próxima live!</p>
+        </div>
+        <div class="offline-actions">
+          <button id="forcePlayerBtn" type="button">Mostrar Player Mesmo Assim</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chatBox" class="chat-wrapper">
+      <iframe
+        src="https://www.twitch.tv/embed/Oyama_Toshi/chat?darkpopout&parent=oyamatoshi.vercel.app">
+      </iframe>
+    </div>
+  </main>
+
+  <div id="cmdModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Comandos da Live</h2>
+        <button id="closeCmds" class="modal-close" type="button">&times;</button>
+      </div>
+      <ul class="cmd-list">
+        <li><code>!discord</code> Entra no nosso servidor do Discord.</li>
+        <li><code>!pix</code> Link do LivePix para apoiar a live.</li>
+        <li><code>!loja</code> Abre a lojinha do canal no StreamElements.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const siteHeader = document.getElementById('siteHeader');
+      const chatBox = document.getElementById('chatBox');
+      const chatBtnText = document.getElementById('toggleChat');
+      const cmdModal = document.getElementById('cmdModal');
+      const playerWrapper = document.getElementById('playerWrapper');
+      const offlineScreen = document.getElementById('offlineScreen');
+      let forcePlayer = false;
+
+      document.getElementById('compactHeader').addEventListener('click', () => {
+        siteHeader.classList.add('compact');
+        document.body.classList.add('header-compact');
+      });
+      document.getElementById('restoreHeader').addEventListener('click', () => {
+        siteHeader.classList.remove('compact');
+        document.body.classList.remove('header-compact');
+      });
+
+      chatBtnText.addEventListener('click', () => {
+        const hidden = chatBox.classList.toggle('hidden');
+        chatBtnText.textContent = hidden ? 'Mostrar Chat' : 'Ocultar Chat';
+      });
+
+      document.getElementById('openCmds').addEventListener('click', () => cmdModal.classList.add('open'));
+      document.getElementById('closeCmds').addEventListener('click', () => cmdModal.classList.remove('open'));
+      cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
+
+      document.getElementById('forcePlayerBtn').addEventListener('click', () => {
+        forcePlayer = true;
+        playerWrapper.classList.remove('is-offline');
+        offlineScreen.classList.remove('active');
+      });
+
+      function setOffline() {
+        document.getElementById('liveStatus').classList.remove('live');
+        document.getElementById('liveText').textContent = 'Offline';
+        document.getElementById('gameLabel').classList.remove('visible');
+        document.getElementById('viewerCount').classList.remove('visible');
+        if (!forcePlayer) {
+          playerWrapper.classList.add('is-offline');
+          offlineScreen.classList.add('active');
+        }
+      }
+
+      async function fetchText(url) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 5000);
+        try {
+          const r = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return (await r.text()).trim();
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      async function checkLiveStatus() {
+        try {
+          const [up, gm, vw] = await Promise.allSettled([
+            fetchText('https://decapi.me/twitch/uptime/Oyama_Toshi'),
+            fetchText('https://decapi.me/twitch/game/Oyama_Toshi'),
+            fetchText('https://decapi.me/twitch/viewercount/Oyama_Toshi'),
+          ]);
+
+          const upTxt = up.status === 'fulfilled' ? up.value : '';
+          const gmTxt = gm.status === 'fulfilled' ? gm.value : '';
+          const vwTxt = vw.status === 'fulfilled' ? vw.value : '';
+          const vwNum = Number(vwTxt.replace(/\D/g, ''));
+
+          const isLive =
+            (upTxt && !/offline|error/i.test(upTxt)) ||
+            (vwTxt && !/offline|error/i.test(vwTxt) && !Number.isNaN(vwNum));
+
+          if (!isLive) {
+            setOffline();
+            return;
+          }
+
+          forcePlayer = false;
+          document.getElementById('liveStatus').classList.add('live');
+          document.getElementById('liveText').textContent = 'Ao vivo';
+          playerWrapper.classList.remove('is-offline');
+          offlineScreen.classList.remove('active');
+
+          const gameEl = document.getElementById('gameLabel');
+          if (gmTxt && !/error/i.test(gmTxt)) {
+            gameEl.textContent = gmTxt;
+            gameEl.classList.add('visible');
+          } else {
+            gameEl.classList.remove('visible');
+          }
+
+          const vwEl = document.getElementById('viewerCount');
+          if (vwTxt && !/offline|error/i.test(vwTxt) && !Number.isNaN(vwNum)) {
+            document.getElementById('viewerNumber').textContent = vwNum.toLocaleString('pt-BR');
+            vwEl.classList.add('visible');
+          } else {
+            vwEl.classList.remove('visible');
+          }
+        } catch {
+          setOffline();
+        }
+      }
+
+      const refreshBtn = document.getElementById('refreshStatus');
+      refreshBtn.addEventListener('click', () => {
+        refreshBtn.disabled = true;
+        checkLiveStatus().finally(() => setTimeout(() => { refreshBtn.disabled = false; }, 3000));
+      });
+
+      checkLiveStatus();
+      setInterval(checkLiveStatus, 15000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') checkLiveStatus();
+      });
+    })();
+  </script>
+</body>
+</html>
