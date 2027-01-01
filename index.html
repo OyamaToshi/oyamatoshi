@@ -66,6 +66,7 @@
     }
     .game-label { color: var(--gold); max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .viewer-count { color: var(--text); font-weight: 700; }
+    .viewer-count svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
     .game-label.visible { display: inline-block; }
     .viewer-count.visible { display: inline-flex; }
 
@@ -74,10 +75,13 @@
 
     nav a, nav button {
       text-decoration: none; color: var(--text); background: #2e221a; border: 1px solid var(--border);
-      padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
+      padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
     }
+    nav svg { width: 15px; height: 15px; flex-shrink: 0; }
     nav a:hover, nav button:hover { background: var(--gold); color: #140f0c; border-color: var(--gold); }
     nav a.twitch { background: var(--red); border-color: var(--red); color: #fff; }
+    nav a.twitch:hover { background: var(--red-hover); border-color: var(--red-hover); }
     nav button.util-btn { background: transparent; border-color: var(--gold); color: var(--gold); }
     nav button.util-btn:hover { background: var(--gold); color: #140f0c; }
     nav button:disabled { opacity: 0.6; cursor: wait; }
@@ -147,217 +151,4 @@
 </head>
 <body>
   <header id="siteHeader">
-    <div class="brand">
-      <a class="brand-logo" href="/" aria-label="Oyama Toshi">
-        <img
-          src="/logo.png"
-          alt="Oyama Toshi"
-          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='inline';"
-        />
-        <span id="brandFallback" class="brand-fallback">Oyama_Toshi</span>
-      </a>
-      <div id="liveStatus" class="status-badge">
-        <span class="status-dot"></span>
-        <span id="liveText">Offline</span>
-      </div>
-      <span id="gameLabel" class="game-label"></span>
-      <span id="viewerCount" class="viewer-count">👁 <span id="viewerNumber">0</span></span>
-    </div>
-
-    <nav>
-      <div class="full-controls">
-        <a class="twitch" href="https://www.twitch.tv/Oyama_Toshi" target="_blank" rel="noopener">Twitch</a>
-        <a href="/instagram" target="_blank" rel="noopener">Instagram</a>
-        <a href="/tiktok" target="_blank" rel="noopener">TikTok</a>
-        <a href="/discord" target="_blank" rel="noopener">Discord</a>
-        <a href="/pix" target="_blank" rel="noopener">LivePix</a>
-        <a href="/loja" target="_blank" rel="noopener">Loja</a>
-        <button id="refreshStatus" class="util-btn" type="button">Atualizar</button>
-        <button id="toggleChat" class="util-btn" type="button">Ocultar Chat</button>
-        <button id="openCmds" class="util-btn" type="button">Comandos</button>
-        <button id="compactHeader" class="util-btn" type="button">Compactar</button>
-      </div>
-      <button id="restoreHeader" class="util-btn restore-btn" type="button">Restaurar</button>
-    </nav>
-  </header>
-
-  <main>
-    <div id="playerWrapper" class="player-wrapper is-offline">
-      <iframe
-        id="twitchPlayer"
-        data-src="https://player.twitch.tv/?channel=Oyama_Toshi&parent=oyamatoshi.vercel.app&autoplay=true"
-        allow="autoplay; fullscreen"
-        allowfullscreen>
-      </iframe>
-
-      <div id="offlineScreen" class="offline-screen active">
-        <img
-          src="/offline.jpg"
-          alt="Oyama Toshi Offline"
-          onerror="this.style.display='none'; document.getElementById('offlineFallback').style.display='flex';"
-        />
-        <div id="offlineFallback" class="offline-fallback" style="display:flex;">
-          <h2>Oyama_Toshi está Offline</h2>
-          <p style="color:#b5a393;">Até à próxima transmissão!</p>
-        </div>
-        <div class="offline-actions">
-          <button id="forcePlayerBtn" type="button">Mostrar Player Mesmo Assim</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="chatBox" class="chat-wrapper">
-      <iframe
-        src="https://www.twitch.tv/embed/Oyama_Toshi/chat?darkpopout&parent=oyamatoshi.vercel.app">
-      </iframe>
-    </div>
-  </main>
-
-  <div id="cmdModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>Comandos da Live</h2>
-        <button id="closeCmds" class="modal-close" type="button">&times;</button>
-      </div>
-      <ul class="cmd-list">
-        <li><code>!discord</code> Entra no nosso servidor do Discord.</li>
-        <li><code>!pix</code> Link do LivePix para apoiar a live.</li>
-        <li><code>!loja</code> Abre a lojinha do canal no StreamElements.</li>
-      </ul>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const siteHeader = document.getElementById('siteHeader');
-      const chatBox = document.getElementById('chatBox');
-      const toggleChatBtn = document.getElementById('toggleChat');
-      const cmdModal = document.getElementById('cmdModal');
-      const playerWrapper = document.getElementById('playerWrapper');
-      const offlineScreen = document.getElementById('offlineScreen');
-      const twitchPlayer = document.getElementById('twitchPlayer');
-      let forcePlayer = false;
-      let isChecking = false;
-
-      document.getElementById('compactHeader').addEventListener('click', () => {
-        siteHeader.classList.add('compact');
-        document.body.classList.add('header-compact');
-      });
-      document.getElementById('restoreHeader').addEventListener('click', () => {
-        siteHeader.classList.remove('compact');
-        document.body.classList.remove('header-compact');
-      });
-
-      toggleChatBtn.addEventListener('click', () => {
-        const hidden = chatBox.classList.toggle('hidden');
-        toggleChatBtn.textContent = hidden ? 'Mostrar Chat' : 'Ocultar Chat';
-      });
-
-      document.getElementById('openCmds').addEventListener('click', () => cmdModal.classList.add('open'));
-      document.getElementById('closeCmds').addEventListener('click', () => cmdModal.classList.remove('open'));
-      cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) cmdModal.classList.remove('open'); });
-
-      function mountPlayer() {
-        if (!twitchPlayer.getAttribute('src')) {
-          twitchPlayer.setAttribute('src', twitchPlayer.dataset.src);
-        }
-        playerWrapper.classList.remove('is-offline');
-        offlineScreen.classList.remove('active');
-      }
-
-      document.getElementById('forcePlayerBtn').addEventListener('click', () => {
-        forcePlayer = true;
-        mountPlayer();
-      });
-
-      function setOffline() {
-        document.getElementById('liveStatus').classList.remove('live');
-        document.getElementById('liveText').textContent = 'Offline';
-        document.getElementById('gameLabel').classList.remove('visible');
-        document.getElementById('viewerCount').classList.remove('visible');
-        if (!forcePlayer) {
-          playerWrapper.classList.add('is-offline');
-          offlineScreen.classList.add('active');
-        }
-      }
-
-      async function fetchText(url) {
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 4500);
-        try {
-          const r = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return (await r.text()).trim();
-        } finally {
-          clearTimeout(t);
-        }
-      }
-
-      async function checkLiveStatus() {
-        if (isChecking) return;
-        isChecking = true;
-        try {
-          const [up, gm, vw] = await Promise.allSettled([
-            fetchText('https://decapi.me/twitch/uptime/Oyama_Toshi'),
-            fetchText('https://decapi.me/twitch/game/Oyama_Toshi'),
-            fetchText('https://decapi.me/twitch/viewercount/Oyama_Toshi'),
-          ]);
-
-          const upTxt = up.status === 'fulfilled' ? up.value : '';
-          const gmTxt = gm.status === 'fulfilled' ? gm.value : '';
-          const vwTxt = vw.status === 'fulfilled' ? vw.value : '';
-          const vwNum = Number(vwTxt.replace(/\D/g, ''));
-
-          const uptimeResponded = up.status === 'fulfilled' && upTxt.length > 0;
-          const uptimeSaysOffline = uptimeResponded && /offline/i.test(upTxt);
-          const uptimeSaysLive = uptimeResponded && !/offline|error/i.test(upTxt);
-          const countSaysLive = vw.status === 'fulfilled' && vwTxt.length > 0 && !/offline|error/i.test(vwTxt) && !Number.isNaN(vwNum);
-
-          const isLive = uptimeSaysOffline ? false : (uptimeSaysLive || countSaysLive);
-          if (!isLive) {
-            setOffline();
-            return;
-          }
-
-          forcePlayer = false;
-          document.getElementById('liveStatus').classList.add('live');
-          document.getElementById('liveText').textContent = 'Ao vivo';
-          mountPlayer();
-
-          const gameEl = document.getElementById('gameLabel');
-          if (gmTxt && !/error/i.test(gmTxt)) {
-            gameEl.textContent = gmTxt;
-            gameEl.classList.add('visible');
-          } else {
-            gameEl.classList.remove('visible');
-          }
-
-          const vwEl = document.getElementById('viewerCount');
-          if (countSaysLive) {
-            document.getElementById('viewerNumber').textContent = vwNum.toLocaleString('pt-BR');
-            vwEl.classList.add('visible');
-          } else {
-            vwEl.classList.remove('visible');
-          }
-        } catch {
-          setOffline();
-        } finally {
-          isChecking = false;
-        }
-      }
-
-      const refreshBtn = document.getElementById('refreshStatus');
-      refreshBtn.addEventListener('click', () => {
-        refreshBtn.disabled = true;
-        checkLiveStatus().finally(() => setTimeout(() => { refreshBtn.disabled = false; }, 3000));
-      });
-
-      checkLiveStatus();
-      setInterval(checkLiveStatus, 15000);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') checkLiveStatus();
-      });
-    })();
-  </script>
-</body>
-</html>
+    <div class="brand
