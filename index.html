@@ -84,7 +84,16 @@
 
     header.compact { padding: 6px 14px; }
     header.compact .brand-logo img { height: 28px; }
-    header.compact .game-label, header.compact .viewer-count, header.compact .full-controls { display: none; }
+    header.compact .full-controls { display: none; }
+    header.compact .game-label {
+      max-width: 150px;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+    }
+    header.compact .viewer-count {
+      font-size: 0.74rem;
+      padding: 2px 7px;
+    }
     .restore-btn { display: none; }
     header.compact .restore-btn { display: inline-flex; }
 
